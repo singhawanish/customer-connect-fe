@@ -191,21 +191,21 @@ class _CreateLeadV2State extends State<CreateLeadV2Page> {
     super.initState();
   }
 
-  Future<void> fetchAvDropdownValues() async {
-    if (avMap.isEmpty) {
-      soMap.forEach((element) {
-        var temp = Map();
-        temp['key'] = element['key'] as String;
-        temp['value'] = element['value'] as String;
-        if (temp['key'] == "100") {
-          avMap.add(temp);
-        }
-      });
-    }
-    setState(() {
-      _avDropdownSelection = avMap[0]['key'];
-    });
-  }
+  // Future<void> fetchAvDropdownValues() async {
+  //   if (avMap.isEmpty) {
+  //     soMap.forEach((element) {
+  //       var temp = Map();
+  //       temp['key'] = element['key'] as String;
+  //       temp['value'] = element['value'] as String;
+  //       if (temp['key'] == "100") {
+  //         avMap.add(temp);
+  //       }
+  //     });
+  //   }
+  //   setState(() {
+  //     _avDropdownSelection = avMap[0]['key'];
+  //   });
+  // }
 
   Future<void> getDropdownValues() async {
     await initializeData();
@@ -259,7 +259,12 @@ class _CreateLeadV2State extends State<CreateLeadV2Page> {
             var temp = Map();
             temp['key'] = element['key'] as String;
             temp['value'] = element['value'] as String;
-            soMap.add(temp);
+            if (temp['key'] == "100") {
+              avMap.add(temp);
+            }
+            else {
+              soMap.add(temp);
+            }            
           });
 
           setState(() {});
@@ -284,6 +289,7 @@ class _CreateLeadV2State extends State<CreateLeadV2Page> {
       }
       setState(() {
         _soDropdownSelection = soMap[0]['key'];
+        _avDropdownSelection = avMap[0]['key'];
       });
       fetchDataBasedOnRole(functionValue);
 
@@ -511,7 +517,7 @@ class _CreateLeadV2State extends State<CreateLeadV2Page> {
                                               });
                                               fetchDataBasedOnRole(
                                                   functionValue);
-                                              fetchAvDropdownValues();
+                                             // fetchAvDropdownValues();
                                             }
                                           },
                                         ),

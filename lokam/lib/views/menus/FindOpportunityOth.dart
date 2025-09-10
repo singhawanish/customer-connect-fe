@@ -150,6 +150,9 @@ class _FindOpportunityOthPageState extends State<FindOpportunityOthPage>
               leadAssignedTo: element['leadAssignedTo'] == null
                   ? ''
                   : element['leadAssignedTo'] as String,
+              aircraftRegNo: element['aircraftRegNo'] == null
+                  ? ''
+                  : element['aircraftRegNo'] as String,    
               whetherOMCCustomer: element['whetherOMCCustomer'] == null
                   ? ''
                   : element['whetherOMCCustomer'] as String,

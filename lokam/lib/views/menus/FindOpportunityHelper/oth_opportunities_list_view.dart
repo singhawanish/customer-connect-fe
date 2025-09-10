@@ -70,6 +70,7 @@ class OpportunitiesOthListData {
       this.remarkForIOC,
       this.productCategory,
       this.leadAssignedTo,
+      this.aircraftRegNo,
       this.whetherOMCCustomer});
   String id;
   String leadOwner;
@@ -94,6 +95,7 @@ class OpportunitiesOthListData {
   String remarkForIOC;
   String productCategory;
   String leadAssignedTo;
+  String aircraftRegNo;
   String whetherOMCCustomer;
 }
 
